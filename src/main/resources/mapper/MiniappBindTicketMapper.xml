@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.project.platform.mapper.MiniappBindTicketMapper">
+
+    <select id="selectByTicket" resultType="com.project.platform.entity.MiniappBindTicket">
+        SELECT
+            id,
+            ticket,
+            app_id AS appId,
+            open_id AS openId,
+            union_id AS unionId,
+            expires_at AS expiresAt,
+            consumed_at AS consumedAt,
+            created_at AS createdAt
+        FROM miniapp_bind_ticket
+        WHERE ticket = #{ticket}
+        LIMIT 1
+    </select>
+
+    <insert id="insert">
+        INSERT INTO miniapp_bind_ticket (
+            ticket, app_id, open_id, union_id, expires_at, consumed_at, created_at
+        ) VALUES (
+            #{ticket}, #{appId}, #{openId}, #{unionId}, #{expiresAt}, #{consumedAt}, #{createdAt}
+        )
+    </insert>
+
+    <update id="consume">
+        UPDATE miniapp_bind_ticket
+        SET consumed_at = #{consumedAt}
+        WHERE ticket = #{ticket}
+          AND consumed_at IS NULL
+    </update>
+
+</mapper>

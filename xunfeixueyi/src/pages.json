@@ -1,0 +1,151 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "学生登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/bind/index",
+      "style": {
+        "navigationBarTitleText": "学生账号登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/course/list",
+      "style": {
+        "navigationBarTitleText": "课程",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/course/workspace",
+      "style": {
+        "navigationBarTitleText": "课程工作台",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/path/index",
+      "style": {
+        "navigationBarTitleText": "学习路径",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/question-bank/index",
+      "style": {
+        "navigationBarTitleText": "题库",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/question-bank/practice",
+      "style": {
+        "navigationBarTitleText": "练习",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/question-bank/wrong",
+      "style": {
+        "navigationBarTitleText": "错题复盘",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/assistant/index",
+      "style": {
+        "navigationBarTitleText": "AI 助教",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/digital-human/index",
+      "style": {
+        "navigationBarTitleText": "数字人",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/digital-human/detail",
+      "style": {
+        "navigationBarTitleText": "数字人讲解",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/settings",
+      "style": {
+        "navigationBarTitleText": "设置",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "讯飞学弈",
+    "navigationBarBackgroundColor": "#F6FAF8",
+    "backgroundColor": "#F6FAF8"
+  },
+  "tabBar": {
+    "color": "#8A949C",
+    "selectedColor": "#13C2A3",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/course/list",
+        "text": "课程"
+      },
+      {
+        "pagePath": "pages/path/index",
+        "text": "路径"
+      },
+      {
+        "pagePath": "pages/question-bank/index",
+        "text": "题库"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "condition": {
+    "current": 0,
+    "list": [
+      {
+        "name": "课程工作台",
+        "path": "pages/course/workspace",
+        "query": "courseId=1&sectionId=101"
+      },
+      {
+        "name": "数字人详情",
+        "path": "pages/digital-human/detail",
+        "query": "id=dh-1&courseId=1&sectionId=101"
+      }
+    ]
+  }
+}

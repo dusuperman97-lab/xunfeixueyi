@@ -1,0 +1,113 @@
+# ============================================================
+# 1. 构建输出与编译产物
+# ============================================================
+target/
+dist/
+dist-ssr/
+build/
+out/
+*.class
+*.jar
+*.war
+*.tsbuildinfo
+*.egg-info/
+
+# ============================================================
+# 2. 依赖与运行缓存
+# ============================================================
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+vite.config.js.timestamp-*
+
+# ============================================================
+# 3. 本地 IDE / 编辑器配置
+# ============================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+!.vscode/extensions.json
+.settings/
+.classpath
+.project
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ============================================================
+# 4. 本地 AI 工具 / 插件状态（非项目源码）
+# ============================================================
+.claude/
+.agents/
+.superpowers/
+.codex-run/
+.workbuddy/
+.feisuan/
+.worktrees/
+
+# ============================================================
+# 5. 敏感配置（禁止入库，仅保留 application-secret.yml.example）
+# ============================================================
+**/application-secret.yml
+**/application-local.yml
+.env
+.env.local
+.env.*.local
+
+# ============================================================
+# 6. 运行时上传数据与临时目录
+# ============================================================
+uploads/
+tmp/
+tools/temp/
+
+# ============================================================
+# 7. 日志与系统临时文件
+# ============================================================
+*.log
+*.tmp
+*.bak
+*.orig
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# 8. 文档/LaTeX 编译中间产物与可再生的渲染结果
+# ============================================================
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.toc
+*.out
+*.xdv
+*.synctex.gz
+
+docs/delivery_work/__pycache__/
+docs/delivery_work/diagrams/
+docs/delivery_work/*-render/
+docs/delivery_work/final-render-v31/
+docs/delivery_work/markdown_word_layout_export/
+docs/delivery_work/original-layout-overleaf/
+docs/delivery_work/compact-overleaf/
+docs/delivery_work/test-report-assets/
+docs/delivery_work/*.log
+docs/详细设计说明书-Markdown/.mermaid-check/
+
+# 可选：如需连最终交付 PDF/ZIP/渲染图一起排除，取消下面注释
+# *.pdf
+# *.zip
+# docs/delivery_work/*-evidence.json
+/docs/
+/openspec/

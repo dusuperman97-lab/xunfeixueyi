@@ -1,0 +1,100 @@
+# =============================================================================
+# xun-fei-xue-yi 中间件编排（应用本体仍在宿主机运行）
+# -----------------------------------------------------------------------------
+# 纳入：MySQL 8.0 / MongoDB 7 / Neo4j 5
+# 未纳入：
+#   - Ollama（本地大模型，继续用宿主机 127.0.0.1:11434）
+#   - Redis / RabbitMQ（项目代码中未使用）
+#   - 云服务（DashScope、讯飞星火、Pinecone、阿里云 OSS、支付宝等）
+#
+# 用法：
+#   cp .env.example .env      # 可选，按需修改密码/端口
+#   docker compose up -d      # 后台启动
+#   docker compose ps         # 查看健康状态
+#   docker compose down       # 停止（数据卷保留）
+#   docker compose down -v    # 停止并删除数据卷（会清空数据，谨慎）
+#
+# 端口映射到宿主机同端口，因此 application.yaml 默认连接 localhost 即可。
+# =============================================================================
+
+name: xunfei-xueyi
+
+services:
+  # ---------------------------------------------------------------------------
+  # MySQL 8.0 —— 业务主库（库名 agentpro）
+  # 表结构由应用的 spring.sql.init 在启动时执行 ./sql/*.sql 自动创建
+  # ---------------------------------------------------------------------------
+  mysql:
+    image: mysql:8.0
+    container_name: xfxy-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123456}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-agentpro}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ---------------------------------------------------------------------------
+  # MongoDB 7 —— 会话记忆库（库名 chat_memory_db）
+  # 当前连接串未启用认证，故此处保持无认证；如需开启需同步修改连接串
+  # ---------------------------------------------------------------------------
+  mongodb:
+    image: mongo:7.0
+    container_name: xfxy-mongodb
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "${MONGODB_PORT:-27017}:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # ---------------------------------------------------------------------------
+  # Neo4j 5 —— 知识图谱库（bolt 7687 / http 7474）
+  # 注意：Neo4j 密码至少 8 位；NEO4J_AUTH 必须与应用的 NEO4J_PASSWORD 一致
+  # ---------------------------------------------------------------------------
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: xfxy-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-neo4j123456}
+      DB_PASSWORD: ${NEO4J_PASSWORD:-neo4j123456} # 仅供 healthcheck 使用，非 Neo4j 配置项
+      TZ: Asia/Shanghai
+    ports:
+      - "${NEO4J_HTTP_PORT:-7474}:7474"
+      - "${NEO4J_PORT:-7687}:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -a bolt://127.0.0.1:7687 -u neo4j -p \"$$DB_PASSWORD\" 'RETURN 1' > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+volumes:
+  mysql_data:
+  mongodb_data:
+  neo4j_data:
+  neo4j_logs:

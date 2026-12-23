@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.project.platform.mapper.WeChatStudentBindingMapper">
+
+    <select id="selectActiveByAppIdAndOpenId" resultType="com.project.platform.entity.WeChatStudentBinding">
+        SELECT
+            id,
+            student_id AS studentId,
+            app_id AS appId,
+            open_id AS openId,
+            union_id AS unionId,
+            bind_status AS bindStatus,
+            bind_time AS bindTime,
+            last_login_time AS lastLoginTime,
+            last_login_ip AS lastLoginIp,
+            created_at AS createdAt,
+            updated_at AS updatedAt
+        FROM wechat_student_binding
+        WHERE open_id = #{openId}
+          AND bind_status = 'BOUND'
+          AND (#{appId} IS NULL OR app_id = #{appId})
+        LIMIT 1
+    </select>
+
+    <select id="selectActiveByAppIdAndStudentId" resultType="com.project.platform.entity.WeChatStudentBinding">
+        SELECT
+            id,
+            student_id AS studentId,
+            app_id AS appId,
+            open_id AS openId,
+            union_id AS unionId,
+            bind_status AS bindStatus,
+            bind_time AS bindTime,
+            last_login_time AS lastLoginTime,
+            last_login_ip AS lastLoginIp,
+            created_at AS createdAt,
+            updated_at AS updatedAt
+        FROM wechat_student_binding
+        WHERE student_id = #{studentId}
+          AND bind_status = 'BOUND'
+          AND (#{appId} IS NULL OR app_id = #{appId})
+        LIMIT 1
+    </select>
+
+    <insert id="insert">
+        INSERT INTO wechat_student_binding (
+            student_id, app_id, open_id, union_id, bind_status,
+            bind_time, last_login_time, last_login_ip, created_at, updated_at
+        ) VALUES (
+            #{studentId}, #{appId}, #{openId}, #{unionId}, #{bindStatus},
+            #{bindTime}, #{lastLoginTime}, #{lastLoginIp}, #{createdAt}, #{updatedAt}
+        )
+    </insert>
+
+    <update id="updateLastLogin">
+        UPDATE wechat_student_binding
+        SET last_login_time = #{lastLoginTime},
+            last_login_ip = #{lastLoginIp},
+            updated_at = #{lastLoginTime}
+        WHERE open_id = #{openId}
+          AND bind_status = 'BOUND'
+          AND (#{appId} IS NULL OR app_id = #{appId})
+    </update>
+
+</mapper>

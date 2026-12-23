@@ -1,0 +1,19 @@
+{
+  "name": "讯飞学弈学生端",
+  "appid": "__UNI__XUNFEIXUEYI",
+  "description": "微信小程序学生端：登录、首页、课程学习、学习路径、题库、AI 助教、数字人和个人中心。",
+  "versionName": "0.1.0",
+  "versionCode": "10",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "wx0d11ec08f9ec4c07",
+    "setting": {
+      "urlCheck": true,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "requiredPrivateInfos": []
+  }
+}

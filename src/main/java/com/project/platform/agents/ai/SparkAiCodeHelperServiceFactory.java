@@ -1,7 +1,6 @@
 package com.project.platform.agents.ai;
 
 import com.project.platform.agents.tools.KnowledgeSearchTool;
-import com.project.platform.agents.tools.KnowledgeSearchTool3;
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.service.AiServices;
 import jakarta.annotation.Resource;
